@@ -149,12 +149,6 @@ The rest (`ploader`, `kext`, `AirDrop`, `dynldr`, ...) are small helpers and for
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=alxb421&theme=tokyonight&hide_border=true&ring=30d158&fire=ff9f0a&currStreakLabel=30d158" alt="Streak">
 </p>
 
-### Activity
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=alxb421&theme=tokyo-night&hide_border=true&area=true&color=30d158&line=0a84ff&point=ff9f0a" alt="Activity graph" width="96%">
-</p>
-
 ### Growth
 
 <p align="center">
