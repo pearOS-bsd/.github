@@ -2,14 +2,14 @@
 """Writes profile/stats/numbers.svg and languages.svg for the organisation README.
 
 Numbers: public repositories and stars of the three organisations of the project
-(pearOS-bsd, Pear-Project, pearOS-archlinux). Languages: the code of the public,
-non-fork repositories of pearOS-bsd only (forks and the website are left out).
+(pearOS-bsd, Pear-Project, pearOS-archlinux). Languages: the code of all public
+repositories of pearOS-bsd, forks included, except the WebKit fork.
 Needs `gh` (GITHUB_TOKEN in CI)."""
 import json, subprocess, collections, html
 
 ORGS = ["pearOS-bsd", "Pear-Project", "pearOS-archlinux"]
 BSD = "pearOS-bsd"
-SKIP_LANG_REPOS = set()          # nothing hidden by hand: forks are skipped by the fork flag
+SKIP_LANG_REPOS = {"WebKit"}      # the fork of WebKit: upstream code, mostly layout tests (JavaScript and HTML), would hide the project
 FONT = "font-family='Segoe UI,Ubuntu,Sans-Serif'"
 COLORS = {"C": "#a8b9cc", "Objective-C": "#438eff", "C++": "#f34b7d", "Python": "#3572A5", "Shell": "#89e051",
           "Swift": "#F05138", "Rust": "#dea584", "Makefile": "#427819", "Assembly": "#6E4C13", "Objective-C++": "#6866fb",
@@ -46,7 +46,7 @@ def main():
 
     langs = collections.Counter()
     for r in gh(f"orgs/{BSD}/repos?per_page=100&type=public"):
-        if r["fork"] or r["name"] in SKIP_LANG_REPOS:
+        if r["name"] in SKIP_LANG_REPOS:
             continue
         for k, v in json.loads(subprocess.check_output(["gh", "api", f"repos/{BSD}/{r['name']}/languages"]).decode()).items():
             langs[k] += v
@@ -61,7 +61,9 @@ def main():
         cx = 24 + (i % 2) * 200; cy = 84 + (i // 2) * 24
         rows += (f"<circle cx='{cx + 5}' cy='{cy - 4}' r='5' fill='{COLORS.get(k, '#8b949e')}'/>"
                  f"<text x='{cx + 16}' y='{cy}' {FONT} font-size='12' fill='#a9b1d6'>{html.escape(k)} {100 * v / total:.1f}%</text>")
-    open("profile/stats/languages.svg", "w").write(card("Languages of the pearOS BSD code", rows, 84 + 24 * ((len(top) + 1) // 2) + 8))
+    h = 84 + 24 * ((len(top) + 1) // 2)
+    rows += f"<text x='24' y='{h + 6}' {FONT} font-size='10' fill='#6b7089'>All public repos incl. forks; the WebKit fork (mostly tests) is not counted.</text>"
+    open("profile/stats/languages.svg", "w").write(card("Languages of the pearOS BSD project", rows, h + 18))
     print(stars, repos, top)
 
 

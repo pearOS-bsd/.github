@@ -142,7 +142,7 @@ The rest (`ploader`, `kext`, `AirDrop`, `dynldr`, ...) are small helpers and for
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/pearOS-bsd/.github/main/profile/stats/numbers.svg" alt="pearOS in numbers" width="440">
-  <img src="https://raw.githubusercontent.com/pearOS-bsd/.github/main/profile/stats/languages.svg" alt="Languages of the pearOS BSD code" width="440">
+  <img src="https://raw.githubusercontent.com/pearOS-bsd/.github/main/profile/stats/languages.svg" alt="Languages of the pearOS BSD project" width="440">
 </p>
 
 <p align="center">
