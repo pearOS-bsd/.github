@@ -35,6 +35,26 @@ What exists today:
 
 ---
 
+## New on 14–15 December 2026
+
+All of this is merged into the main branches. It works in a virtual machine; the downloadable image can lag behind.
+
+- 🔊 **Sound:** our own `coreaudiod` plays sound for the Core Audio from your Mac, two programs at once, and records. Not tried on real sound hardware.
+- 🔉 **Volume keys and banner:** the keys change the level and show a banner. Tested with simulated key presses, no physical keyboard yet; the banner is drawn without glass for now.
+- 🎛️ **Control Center clicks:** clock, Wi‑Fi item, sound output list, Sound slider and Escape work. No notification list yet, the tiles can fill slowly, previous / next in Now Playing do nothing.
+- 🖼️ **Quick Look:** a picture now shows in the preview; the keys after it are still unreliable.
+- 🌋 **Metal (experimental, off by default):** shaders can be compiled from source at run time (`newLibraryWithSource:`).
+- 🪟 **Finder and boot fixes:** closed windows are released, new windows no longer come up empty after long sessions, and a slow first start no longer gets the window server killed.
+- 🚧 **In development, not available:** a first window drawn with no Apple file at all (separate branch).
+
+| Quick Look picture preview | Control Center |
+|---|---|
+| <img src="quickpic.jpg" alt="Quick Look panel showing a picture"> | <img src="cctiles.jpg" alt="Control Center panel with tiles and sliders"> |
+| **Sound output list** | **Volume banner** (test session, plain background, no glass yet) |
+| <img src="output.jpg" alt="Sound output list"> | <img src="volume.jpg" alt="Volume banner on an empty test screen"> |
+
+---
+
 ## How the pieces fit
 
 ```mermaid
@@ -55,13 +75,13 @@ flowchart TB
 
 A current development image boots from UEFI in a virtual machine (virtio GPU) and starts the desktop; with the cache disk from your own Mac it runs the Cocoa Finder in a Liquid Glass look (Light by default; Dark, Light or Auto from Control Center), with the Dock, Spotlight, Control Center, Notification Center, Get Info and a partly working Quick Look.
 
-An automated end-to-end test drives the Finder like a user: **34 of 38 scenarios pass** on the image.
+An automated end-to-end test drives the Finder like a user: in the last complete run, on a development image, **37 of 38 scenarios passed**. That image was not released because of the screen problem below.
 
 Known open problems:
 
-- Quick Look: the picture preview and its buttons do not work yet.
-- Minimising a window (Cmd‑M) is not fully checked.
-- Windows leak in very long sessions.
+- Quick Look: the arrow keys and Cmd‑Y often do nothing once a picture is shown.
+- Minimising a window (Cmd‑M) is not reliable.
+- After a long test run the screen has been left with pieces of old windows (cause not found).
 - No installer, no web browser, no System Settings yet.
 - Metal is experimental and off by default; GPU acceleration, Wi‑Fi and Bluetooth have been tried on very little real hardware.
 
