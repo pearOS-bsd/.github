@@ -141,8 +141,8 @@ The rest (`ploader`, `kext`, `AirDrop`, `dynldr`, ...) are small helpers and for
 ## The project in numbers
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=alxb421&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true&title_color=30d158&icon_color=0a84ff" alt="Stats">
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=alxb421&layout=compact&theme=tokyonight&hide_border=true&langs_count=8&title_color=30d158" alt="Languages">
+  <img src="https://raw.githubusercontent.com/pearOS-bsd/.github/main/profile/stats/numbers.svg" alt="pearOS in numbers" width="440">
+  <img src="https://raw.githubusercontent.com/pearOS-bsd/.github/main/profile/stats/languages.svg" alt="Languages of the pearOS BSD code" width="440">
 </p>
 
 <p align="center">
