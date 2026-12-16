@@ -35,6 +35,20 @@ What exists today:
 
 ---
 
+## New on 16 December 2026
+
+All of this is merged into the main branches and tested in a virtual machine. It is a development image, not a release.
+
+- ✅ **All 38 Finder scenarios pass.** One full run on an image built on 16 December, on an otherwise idle machine; the screen was clean afterwards.
+- 🪟 **Move & Resize and edge drags:** the window manager looked for the window under the pointer among only the first 64 windows it had seen, so edge drags tiled nothing after a long session. It now looks at all of them.
+- ⏱️ **No lost wake-ups:** messages the kernel sends itself now wake the port set that listens for them, not only the port. Before, a program could answer seven seconds late and some window commands were lost.
+- ⌨️ **The keyboard goes back** to the previous window of the same program when the window that has it goes away.
+- ❓ **Not verified:** only one full run on the new image; the window manager's build check on the Mac runner was still queued; a tile animation can take up to seven seconds on a loaded machine and we do not know why.
+
+<img src="desktop-dec16.jpg" alt="The pearOS desktop after the full test run">
+
+---
+
 ## New on 14–15 December 2026
 
 All of this is merged into the main branches. It works in a virtual machine; the downloadable image can lag behind.
@@ -79,9 +93,8 @@ An automated end-to-end test drives the Finder like a user: in the last complete
 
 Known open problems:
 
-- Quick Look: the arrow keys and Cmd‑Y often do nothing once a picture is shown.
-- Minimising a window (Cmd‑M) is not reliable.
-- After a long test run the screen has been left with pieces of old windows (cause not found).
+- Quick Look arrow keys, Cmd‑Y and minimising pass in the automated test, but nobody has tried them by hand yet.
+- On a busy machine the screen was once left with pieces of old windows (cause not found; it did not happen in the last run on an idle machine).
 - No installer, no web browser, no System Settings yet.
 - Metal is experimental and off by default; GPU acceleration, Wi‑Fi and Bluetooth have been tried on very little real hardware.
 
