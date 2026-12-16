@@ -75,7 +75,7 @@ flowchart TB
 
 A current development image boots from UEFI in a virtual machine (virtio GPU) and starts the desktop; with the cache disk from your own Mac it runs the Cocoa Finder in a Liquid Glass look (Light by default; Dark, Light or Auto from Control Center), with the Dock, Spotlight, Control Center, Notification Center, Get Info and a partly working Quick Look.
 
-An automated end-to-end test drives the Finder like a user: in the last complete run, on a development image, **35 of 38 scenarios passed**. That image was not released because of the screen problem below.
+An automated end-to-end test drives the Finder like a user: in the last complete run, on a development image (built 16 December), **all 38 scenarios passed** and the screen was clean afterwards. The run was done on an otherwise idle machine. It is a development image, not a release.
 
 Known open problems:
 
