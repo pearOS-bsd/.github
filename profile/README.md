@@ -62,7 +62,7 @@ In the main branches, tested in virtual machines, not yet in a downloadable imag
 
 Known open problems:
 
-- Restart and Shut Down in the Apple menu do nothing on the accelerated display path, and the Apps tile in the Dock opens no window.
+- Restarting from the Apple menu is only partly working (a test machine did not come back up), and About This Mac opens no window.
 - No installer yet. Real hardware (GPU, Wi‑Fi, Bluetooth) has been tried very little.
 
 The details, with the evidence for every Apple behaviour we copy, are in [docs](https://github.com/pearOS-bsd/docs). The product page is [pearos.xyz/bsd](https://pearos.xyz/bsd).
