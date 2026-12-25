@@ -8,7 +8,7 @@
 
 [![Website](https://img.shields.io/badge/website-pearos.xyz-30d158?style=for-the-badge&logo=safari&logoColor=white)](https://pearos.xyz)
 [![FreeBSD](https://img.shields.io/badge/built%20on-FreeBSD-ab2b28?style=for-the-badge&logo=freebsd&logoColor=white)](https://www.freebsd.org)
-[![Repos](https://img.shields.io/badge/repositories-66-0a84ff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/orgs/pearOS-bsd/repositories)
+[![Repos](https://img.shields.io/badge/repositories-73-0a84ff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/orgs/pearOS-bsd/repositories)
 ![Visitors](https://komarev.com/ghpvc/?username=pearOS-bsd&label=Visitors&color=ff9f0a&style=for-the-badge)
 
 <img src="desktop.jpg" width="92%" alt="The pearOS desktop: menu bar, Finder window, Dock">
@@ -100,8 +100,13 @@ The details, with the evidence for every Apple behaviour we copy, are in [docs](
 | 🔣 | [**glyphs**](https://github.com/pearOS-bsd/glyphs) | Our own symbol catalogue and pictures. **GPL-3.0**, shipped only as data. |
 | 🌋 | [**Metal**](https://github.com/pearOS-bsd/Metal) · [**metal2vulkan**](https://github.com/pearOS-bsd/metal2vulkan) | Metal over Vulkan (experimental, off by default). metal2vulkan is a separate **GPL** helper program. |
 | 📚 | [**docs**](https://github.com/pearOS-bsd/docs) · [**research**](https://github.com/pearOS-bsd/research) · [**codemap**](https://github.com/pearOS-bsd/codemap) | Documentation; notes and experiments; a map of the code. |
+| 🧱 | [**base**](https://github.com/pearOS-bsd/base) · [**cmds**](https://github.com/pearOS-bsd/cmds) | The FreeBSD base system and kernel we build, and Apple’s terminal tools built as Mach-O. |
+| 🌐 | [**WebKit**](https://github.com/pearOS-bsd/WebKit) · [**PrivateFrameworks**](https://github.com/pearOS-bsd/PrivateFrameworks) · [**fonts**](https://github.com/pearOS-bsd/fonts) | The browser engine (fork), private frameworks the desktop uses, and our open fonts. |
+| 🧩 | [**reef-frameworks**](https://github.com/pearOS-bsd/reef-frameworks) · [**reef-src**](https://github.com/pearOS-bsd/reef-src) | Reef’s own Mach-O frameworks (BSD-3), being studied as a shortcut for the middle layer. |
+| 🐧 | [**dynldr**](https://github.com/pearOS-bsd/dynldr) · [**xnubsd**](https://github.com/pearOS-bsd/xnubsd) · [**hackstage-2026**](https://github.com/pearOS-bsd/hackstage-2026) | Related experiments: Mac programs on Linux. |
+| 🗂️ | [**AirDrop**](https://github.com/pearOS-bsd/AirDrop) · [**reims-vgpu**](https://github.com/pearOS-bsd/reims-vgpu) · [**icons-gpl**](https://github.com/pearOS-bsd/icons-gpl) · [**pearos-skill**](https://github.com/pearOS-bsd/pearos-skill) | AirDrop for other devices, a virtual GPU for macOS guests, GPL icons (kept apart), project notes. |
 
-The rest (`ploader`, `kext`, `AirDrop`, `dynldr`, ...) are small helpers and forks; each repository says what it is.
+`kext` and `misc` are small helpers; each repository says what it is.
 
 ---
 
