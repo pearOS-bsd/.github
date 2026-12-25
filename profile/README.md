@@ -35,40 +35,6 @@ What exists today:
 
 ---
 
-## New on 16 December 2026
-
-All of this is merged into the main branches and tested in a virtual machine. It is a development image, not a release.
-
-- ✅ **All 38 Finder scenarios pass.** One full run on an image built on 16 December, on an otherwise idle machine; the screen was clean afterwards.
-- 🪟 **Move & Resize and edge drags:** the window manager looked for the window under the pointer among only the first 64 windows it had seen, so edge drags tiled nothing after a long session. It now looks at all of them.
-- ⏱️ **No lost wake-ups:** messages the kernel sends itself now wake the port set that listens for them, not only the port. Before, a program could answer seven seconds late and some window commands were lost.
-- ⌨️ **The keyboard goes back** to the previous window of the same program when the window that has it goes away.
-- ❓ **Not verified:** only one full run on the new image; the window manager's build check on the Mac runner was still queued; a tile animation can take up to seven seconds on a loaded machine and we do not know why.
-
-<img src="desktop-dec16.jpg" alt="The pearOS desktop after the full test run">
-
----
-
-## New on 14–15 December 2026
-
-All of this is merged into the main branches. It works in a virtual machine; the downloadable image can lag behind.
-
-- 🔊 **Sound:** our own `coreaudiod` plays sound for the Core Audio from your Mac, two programs at once, and records. Not tried on real sound hardware.
-- 🔉 **Volume keys and banner:** the keys change the level and show a banner. Tested with simulated key presses, no physical keyboard yet; the banner is drawn without glass for now.
-- 🎛️ **Control Center clicks:** clock, Wi‑Fi item, sound output list, Sound slider and Escape work. No notification list yet, the tiles can fill slowly, previous / next in Now Playing do nothing.
-- 🖼️ **Quick Look:** a picture now shows in the preview; the keys after it are still unreliable.
-- 🌋 **Metal (experimental, off by default):** shaders can be compiled from source at run time (`newLibraryWithSource:`).
-- 🪟 **Finder and boot fixes:** closed windows are released, new windows no longer come up empty after long sessions, and a slow first start no longer gets the window server killed.
-- 🚧 **In development, not available:** a first window drawn with no Apple file at all (separate branch).
-
-| Quick Look picture preview | Control Center |
-|---|---|
-| <img src="quickpic.jpg" alt="Quick Look panel showing a picture"> | <img src="cctiles.jpg" alt="Control Center panel with tiles and sliders"> |
-| **Sound output list** | **Volume banner** (test session, plain background, no glass yet) |
-| <img src="output.jpg" alt="Sound output list"> | <img src="volume.jpg" alt="Volume banner on an empty test screen"> |
-
----
-
 ## How the pieces fit
 
 ```mermaid
@@ -85,18 +51,19 @@ flowchart TB
 
 ---
 
-## Where we are (December 2026)
+## Where we are (25 December 2026)
 
-A current development image boots from UEFI in a virtual machine (virtio GPU) and starts the desktop; with the cache disk from your own Mac it runs the Cocoa Finder in a Liquid Glass look (Light by default; Dark, Light or Auto from Control Center), with the Dock, Spotlight, Control Center, Notification Center, Get Info and a partly working Quick Look.
+A development image boots from UEFI in a virtual machine and starts the desktop. With the cache disk from your own Mac it runs the Cocoa Finder in a Liquid Glass look, with the Dock, Spotlight, Control Center, Notification Center, System Settings and Quick Look (partly).
 
-An automated end-to-end test drives the Finder like a user: in the last complete run, on a development image (built 16 December), **all 38 scenarios passed** and the screen was clean afterwards. The run was done on an otherwise idle machine. It is a development image, not a release.
+In the main branches, tested in virtual machines, not yet in a downloadable image:
+
+- **launchd** is process 1, as on a Mac; FreeBSD's `rc` scripts are no longer used.
+- **libSystem**, the base library of every Mac program, is largely our own now. The desktop still takes libraries and frameworks from your Mac.
 
 Known open problems:
 
-- Quick Look arrow keys, Cmd‑Y and minimising pass in the automated test, but nobody has tried them by hand yet.
-- On a busy machine the screen was once left with pieces of old windows (cause not found; it did not happen in the last run on an idle machine).
-- No installer, no web browser, no System Settings yet.
-- Metal is experimental and off by default; GPU acceleration, Wi‑Fi and Bluetooth have been tried on very little real hardware.
+- Restart and Shut Down in the Apple menu do nothing on the accelerated display path, and the Apps tile in the Dock opens no window.
+- No installer yet. Real hardware (GPU, Wi‑Fi, Bluetooth) has been tried very little.
 
 The details, with the evidence for every Apple behaviour we copy, are in [docs](https://github.com/pearOS-bsd/docs). The product page is [pearos.xyz/bsd](https://pearos.xyz/bsd).
 
