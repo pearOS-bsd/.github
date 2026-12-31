@@ -60,6 +60,12 @@ In the main branches, tested in virtual machines, not yet in a downloadable imag
 - **launchd** is process 1, as on a Mac; FreeBSD's `rc` scripts are no longer used.
 - **libSystem**, the base library of every Mac program, is largely our own now. The desktop still takes libraries and frameworks from your Mac.
 
+**Our SwiftUICore** (the framework under SwiftUI) is work in progress. In a test virtual machine, with ours in place of Apple's, our TextEdit and Calculator open and respond. It is **not the default yet** and is not in a downloadable image.
+
+<img src="swiftuicore-textedit.jpg" width="80%" alt="TextEdit with its formatting toolbar and ruler on the pearOS desktop">
+
+<sub>TextEdit (our app) on Apple's AppKit from your own Mac, with our SwiftUICore.</sub>
+
 Known open problems:
 
 - Restarting from the Apple menu is only partly working (a test machine did not come back up), and About This Mac opens no window.
