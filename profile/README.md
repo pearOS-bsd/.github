@@ -66,6 +66,10 @@ In the main branches, tested in virtual machines, not yet in a downloadable imag
 
 <sub>TextEdit (our app) on Apple's AppKit from your own Mac, with our SwiftUICore.</sub>
 
+<img src="swiftuicore-settings.jpg" width="80%" alt="The General pane of the pearOS System Settings app on the desktop">
+
+<sub>System Settings (our own app) on Apple's AppKit from your own Mac, with our SwiftUICore (not the default yet).</sub>
+
 Known open problems:
 
 - Restarting from the Apple menu is only partly working (a test machine did not come back up), and About This Mac opens no window.
