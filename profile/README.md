@@ -51,7 +51,7 @@ flowchart TB
 
 ---
 
-## Where we are (25 December 2026)
+## Where we are (1 January 2027)
 
 A development image boots from UEFI in a virtual machine and starts the desktop. With the cache disk from your own Mac it runs the Cocoa Finder in a Liquid Glass look, with the Dock, Spotlight, Control Center, Notification Center, System Settings and Quick Look (partly).
 
@@ -60,7 +60,7 @@ In the main branches, tested in virtual machines, not yet in a downloadable imag
 - **launchd** is process 1, as on a Mac; FreeBSD's `rc` scripts are no longer used.
 - **libSystem**, the base library of every Mac program, is largely our own now. The desktop still takes libraries and frameworks from your Mac.
 
-**Our SwiftUICore** (the framework under SwiftUI) is work in progress. In a test virtual machine, with ours in place of Apple's, our TextEdit and Calculator open and respond. It is **not the default yet** and is not in a downloadable image.
+**Our SwiftUICore** (the framework under SwiftUI) is work in progress. In a test virtual machine, with ours in place of Apple's, five of our own apps draw their window buttons, toolbar and sidebar; Calculator computes and TextEdit's Bold button works. It is **not the default yet** and is not in a downloadable image.
 
 <img src="swiftuicore-textedit.jpg" width="80%" alt="TextEdit with its formatting toolbar and ruler on the pearOS desktop">
 
@@ -69,6 +69,26 @@ In the main branches, tested in virtual machines, not yet in a downloadable imag
 <img src="swiftuicore-settings.jpg" width="80%" alt="The General pane of the pearOS System Settings app on the desktop">
 
 <sub>System Settings (our own app) on Apple's AppKit from your own Mac, with our SwiftUICore (not the default yet).</sub>
+
+**Our own core frameworks** are work in progress too:
+
+- **On pearOS (test virtual machine):** a small test program opens its window with our Foundation, CoreFoundation, UIFoundation (the text system) and AppKit. Only that program uses this set; the desktop around it does not.
+- **On a Mac test VM (macOS underneath):** with our Foundation and CoreFoundation in place of Apple's, TextEdit types, saves and reopens a document, and Finder, Stickies, Preview, Terminal, Console and Disk Utility run. In Disk Utility the capacity box stays empty. 868 of 871 checked Foundation results equal Apple's.
+- **Network:** on a test system without Apple's shared cache, an HTTPS request (TLS 1.2 and 1.3) works with our own libraries.
+- **Not the default yet:** our Foundation is not in any image. The image build scripts now choose our CoreFoundation and CFNetwork for the desktop, but the downloadable image does not have these changes.
+- **Not working yet:** apps over our CoreGraphics do not run. Our Swift additions to Foundation do not load on pearOS.
+
+<img src="ownfw-pearos.jpg" width="80%" alt="A yellow test window on the pearOS desktop">
+
+<sub>On pearOS, in a test virtual machine: a test program with our Foundation, CoreFoundation, UIFoundation and AppKit (the rest of the desktop is the normal image).</sub>
+
+<img src="ownfw-textedit.jpg" width="60%" alt="TextEdit with the text Hello from pearOS Foundation">
+
+<sub>On a Mac test VM, <b>not on pearOS</b>: TextEdit on Apple's macOS with our Foundation and CoreFoundation.</sub>
+
+<img src="ownfw-finder.jpg" width="80%" alt="A Mac desktop with Finder, widgets and the Dock">
+
+<sub>On a Mac test VM, <b>not on pearOS</b>: Apple's macOS and Finder with our Foundation and CoreFoundation.</sub>
 
 Known open problems:
 
