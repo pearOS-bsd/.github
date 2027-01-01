@@ -73,10 +73,10 @@ In the main branches, tested in virtual machines, not yet in a downloadable imag
 **Our own core frameworks** are work in progress too:
 
 - **On pearOS (test virtual machine):** a small test program opens its window with our Foundation, CoreFoundation, UIFoundation (the text system) and AppKit. Only that program uses this set; the desktop around it does not.
-- **On a Mac test VM (macOS underneath):** with our Foundation and CoreFoundation in place of Apple's, TextEdit types, saves and reopens a document, and Finder, Stickies, Preview, Terminal, Console and Disk Utility run. In Disk Utility the capacity box stays empty. 868 of 871 checked Foundation results equal Apple's.
+- **On a Mac test VM (macOS underneath):** with our Foundation and CoreFoundation in place of Apple's, TextEdit types, saves and reopens a document, and Finder, Stickies, Preview, Terminal, Console and Disk Utility run. Apple's original System Settings opens its General pane; two sidebar rows differ from Apple's. 1051 of 1054 checked Foundation results equal Apple's.
 - **Network:** on a test system without Apple's shared cache, an HTTPS request (TLS 1.2 and 1.3) works with our own libraries.
 - **Not the default yet:** our Foundation is not in any image. The image build scripts now choose our CoreFoundation and CFNetwork for the desktop, but the downloadable image does not have these changes.
-- **Not working yet:** apps over our CoreGraphics do not run. Our Swift additions to Foundation do not load on pearOS.
+- **Not working yet:** our CoreGraphics now exports every non-Swift name of Apple's, many of them only as stubs, and apps do not run on it yet. Our Swift additions to Foundation do not load on pearOS.
 
 <img src="ownfw-pearos.jpg" width="80%" alt="A yellow test window on the pearOS desktop">
 
@@ -89,6 +89,10 @@ In the main branches, tested in virtual machines, not yet in a downloadable imag
 <img src="ownfw-finder.jpg" width="80%" alt="A Mac desktop with Finder, widgets and the Dock">
 
 <sub>On a Mac test VM, <b>not on pearOS</b>: Apple's macOS and Finder with our Foundation and CoreFoundation.</sub>
+
+<img src="ownfw-settings.jpg" width="80%" alt="The General pane of Apple's System Settings on a Mac desktop">
+
+<sub>On a Mac test VM, <b>not on pearOS</b>: Apple's macOS and its original System Settings with our Foundation and CoreFoundation (account name removed from the picture).</sub>
 
 Known open problems:
 
